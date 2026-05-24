@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AR Face Shooter</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+</head>
+<body>
+  <video id="bg-camera" autoplay playsinline muted></video>
+
+  <div id="ui-layer">
+    <div id="setup-screen" class="screen">
+      <h1>AR顔シューティング</h1>
+      <div class="camera-frame">
+        <video id="capture-video" autoplay playsinline muted></video>
+        <div class="face-guide">ここに顔を合わせてください</div>
+      </div>
+      <button id="capture-btn">顔をキャプチャ</button>
+      
+      <div id="mode-selection" class="hidden">
+        <h2>キャプチャ完了！モードを選択</h2>
+        <img id="preview-face" src="" alt="Captured Face">
+        <div class="mode-buttons">
+          <button class="mode-btn" data-mode="score">【A】スコアアタック</button>
+          <button class="mode-btn" data-mode="clear">【B】ステージクリア</button>
+          <button class="mode-btn" data-mode="time">【C】タイムアタック</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud-screen" class="screen hidden">
+      <div class="stats">
+        <div id="score-display">Score: 0</div>
+        <div id="life-display">Life: ♥♥♥</div>
+        <div id="beam-charge">Beam: 準備OK (口を開けて発射)</div>
+      </div>
+      <div class="reticle">+</div>
+    </div>
+
+    <div id="result-screen" class="screen hidden">
+      <h2>Game Over</h2>
+      <p id="final-score">Score: 0</p>
+      <button id="retry-btn">タイトルへ戻る</button>
+    </div>
+  </div>
+
+  <a-scene id="ar-scene" embedded transparent="true" vr-mode-ui="enabled: false">
+    <a-assets>
+      <img id="enemy-texture" src="">
+    </a-assets>
+
+    <a-camera position="0 1.6 0" look-controls="pointerLockEnabled: false">
+      <a-entity id="shoot-origin" position="0 0 -1"></a-entity>
+    </a-camera>
+
+    <a-entity id="game-entities"></a-entity>
+  </a-scene>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
